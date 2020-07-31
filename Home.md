@@ -1,4 +1,4 @@
-h2. How to Test Docker Network And Ensure Containers Can Talk To Each Other
+## How to Test Docker Network And Ensure Containers Can Talk To Each Other
 
 ```shell
 # create a test network
