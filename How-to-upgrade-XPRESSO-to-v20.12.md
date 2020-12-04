@@ -1,6 +1,7 @@
 **Steps:**
-1. Go to xpresso base directory
+1. Go to xpresso base directory and remember your DB password in env/database.emv
 2. ```git pull```
+3. After git pull,  use the old DB password everywhere else
 3. Make sure xpresso_admin password should be same across all these files
    * initializers/docker-entrypoint-initdb.d/1-user.sql
    * initializers/settings.yml
