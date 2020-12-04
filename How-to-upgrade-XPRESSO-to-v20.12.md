@@ -1,5 +1,5 @@
 **Steps:**
-1. Go to xpresso base directory and remember your DB password in env/database.emv
+1. Go to xpresso base directory and remember your DB password in env/database.env
 2. ```git pull```
 3. After git pull,  use the old DB password everywhere else
 3. Make sure xpresso_admin **password** is the same across all these files
