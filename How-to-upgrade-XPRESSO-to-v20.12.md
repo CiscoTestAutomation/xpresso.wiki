@@ -1,4 +1,4 @@
-**Steps:**
+**Steps to upgrade:**
 1. Go to xpresso base directory and remember your DB password in env/database.env 
 2. ```git pull```
 3. After git pull,  use the old DB password everywhere else
@@ -19,5 +19,13 @@
 * If you first install XPRESSO after December 2020, you don't need to run above steps.
 * If you installed XPRESSO before December 2020 and want to upgrade to see our new feature, please follow above steps. 
 
-**Fallback to 5.6**
-*  Run script  ./fallback_to_5.6.sh  to restore the Mysql 5.6  with old data.
+
+**What's included in this upgrade**
+- Upgrade MySQL version from 5.6 to 8.0
+- New upload service and result service which provide faster result uploading and viewing experience.
+- A bunch of new features, you can check "What's New in this Release" portion in documentation for details.
+
+
+**Fallback steps:**
+* If you encounter any issue during the upgrade, you can run ```./fallback_to_5.6.sh``` in base folder to recover previous version.
+* After restoration, you can run **steps to upgrade** again.
