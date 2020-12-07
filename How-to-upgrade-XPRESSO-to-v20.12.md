@@ -28,4 +28,5 @@
 
 **Fallback steps:**
 * If you encounter any issue during the upgrade, you can run ```./fallback_to_5.6.sh``` in base folder to recover previous version.
+* After running the script,  change the TAG to  v20.6  in  .env. i.e. ```TAG=v20.6```  and run  ```docker-compose up -d``` to bring up the container 
 * After restoration, you can run **steps to upgrade** again.
