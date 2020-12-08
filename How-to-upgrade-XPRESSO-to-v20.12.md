@@ -1,3 +1,10 @@
+
+**What's included in this upgrade**
+- Upgrade MySQL version from 5.6 to 8.0
+- New upload service and result service which provide faster result uploading and viewing experience.
+- A bunch of new features, you can check "What's New in this Release" portion in documentation for details.
+
+
 **Steps to upgrade:**
 1. Go to xpresso base directory and remember your DB password in env/database.env 
 2. ```git pull```
@@ -24,12 +31,6 @@
 **Notes:** 
 * If you first install XPRESSO after December 2020, you don't need to run above steps.
 * If you installed XPRESSO before December 2020 and want to upgrade to see our new feature, please follow above steps. 
-
-
-**What's included in this upgrade**
-- Upgrade MySQL version from 5.6 to 8.0
-- New upload service and result service which provide faster result uploading and viewing experience.
-- A bunch of new features, you can check "What's New in this Release" portion in documentation for details.
 
 
 **Fallback steps:**
