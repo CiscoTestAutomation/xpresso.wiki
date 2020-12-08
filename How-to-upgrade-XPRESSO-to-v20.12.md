@@ -1,6 +1,12 @@
 **Steps to upgrade:**
 1. Go to xpresso base directory and remember your DB password in env/database.env 
 2. ```git pull```
+   * You may have local changes to the following files or more:
+        - docker-compose.yml
+        - env/database.env
+        - initializers/settings.yml
+        - ...
+    make sure to ``git stash`` or ``git checkout`` those files and apply your changes after git pull. 
 3. After git pull,  use the old DB password everywhere else
 4. Make sure xpresso_admin **password** is the same across all these files
    * env/databases.env
