@@ -6,7 +6,7 @@
         - env/database.env
         - initializers/settings.yml
         - ...
-    make sure to ``git stash`` or ``git checkout`` those files and apply your changes after git pull. 
+   * make sure to ``git stash`` or ``git checkout`` those files and apply your changes after git pull. 
 3. After git pull,  use the old DB password everywhere else
 4. Make sure xpresso_admin **password** is the same across all these files
    * env/databases.env
