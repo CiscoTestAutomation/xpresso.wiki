@@ -25,7 +25,7 @@
 ./migrate202012.sh
 ```
 
-- **Importante note**: after successful run of migration script, you need to update `docker-compose.yml` under `management` service and set `FORCE_UPDATE: 'False'` and save the file. This way, Xpresso settings will not be overwritten in the future. 
+- **Importante note**: after successful run of migration script, you need to update `docker-compose.yml`, find `management` service and set `FORCE_UPDATE: 'False'` and save the file. This way, Xpresso settings will not be overwritten in the future. 
 
 
 **Notes:** 
