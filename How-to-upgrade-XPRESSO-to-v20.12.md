@@ -25,7 +25,7 @@
 ./migrate202012.sh
 ```
 
-- After Xpresso is up, if you update configurations or change any settings at `initializers/settings.yml`, you need to update `docker-compose.yml` under `management` service and set `FORCE_UPDATE: 'True'` and restart the management service `docker-compose stop management && docker-compose start management`, in order to reflect the changes.
+- Importante note: after successful run of migration script, you need to update `docker-compose.yml` under `management` service and set `FORCE_UPDATE: 'False'` and save the file. This way, Xpresso settings will not be overwritten in the future. 
 
 
 **Notes:** 
