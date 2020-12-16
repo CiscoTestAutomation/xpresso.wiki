@@ -25,9 +25,6 @@
 ./migrate202012.sh
 ```
 
-- **Importante note**: after successful run of migration script, you need to update `docker-compose.yml`, find `management` service and set `FORCE_UPDATE: 'False'` and save the file. This way, Xpresso settings will not be overwritten in the future. 
-
-
 **Notes:** 
 * If you first install XPRESSO after December 2020, you don't need to run above steps.
 * If you installed XPRESSO before December 2020 and want to upgrade to see our new feature, please follow above steps. 
