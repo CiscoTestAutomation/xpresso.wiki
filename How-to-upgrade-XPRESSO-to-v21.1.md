@@ -29,3 +29,6 @@
        -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC": {"name": "s3_aggregator","key": 
           "aggregator_data"},"REQUEST_ID_LENGTH":10,"WEBEX": true,"REQUEST_PREFIX": "AGG"},"url": "http://aggregator:8000/aggregator/api/"}'\
          192.168.66.11:8000/management/api/v1/settings/microservices/aggregator
+
+4. ```Bring up containers```
+   * `docker-compose up -d`
