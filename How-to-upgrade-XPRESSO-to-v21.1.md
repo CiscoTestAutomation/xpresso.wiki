@@ -21,8 +21,8 @@
 
 3. ```Register new service - (may not be needed if auto registered from initializers/settings.yml)```
    * `docker ps | grep management` (copy container name)
-   * `docker inspect {container name} | grep IPAddress` (replace {container name} with your container name outputted above - take note of ipAddress)
-   *  Run the commands below replacing {IPAddress} with management ipAddress
+   * `docker inspect {container name} | grep IPAddress` (replace {container name} with your container name outputted above - take note of IPAddress)
+   *  Run the commands below replacing {IPAddress} with management IPAddress noted above
    * ``` 
        curl -X POST -H "Content-Type: application/json" \
        -d '{"name": "aggregator", "url": "http://aggregator:8000/aggregator/api/", "description": "A service for aggregating XPRESSO cross group 
