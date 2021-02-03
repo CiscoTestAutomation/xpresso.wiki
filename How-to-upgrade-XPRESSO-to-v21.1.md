@@ -22,17 +22,11 @@
 3. ```Register new service - (may not be needed if auto registered from initializers/settings.yml)```
    * `` docker-compose exec requests bash``
    * ``` 
-       curl -X POST -H "Content-Type: application/json" \
-       -d '{"name": "aggregator", "url": "http://aggregator:8000/aggregator/api/", "description": "A service for aggregating XPRESSO cross group 
-           requests."}' \
-          http://management:8000/management/api/v1/settings/microservices
+       curl -X POST -H "Content-Type: application/json" -d '{"name": "aggregator", "url": "http://aggregator:8000/aggregator/api/", "description": "A service for aggregating XPRESSO cross group requests."}' http://management:8000/management/api/v1/settings/microservices
      ```
 
    * ``` 
-       curl -X PATCH -H "Content-Type: application/json" \
-       -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC": {"name": "s3_aggregator","key": 
-          "aggregator_data"},"REQUEST_ID_LENGTH":10,"WEBEX": true,"REQUEST_PREFIX": "AGG"},"url": "http://aggregator:8000/aggregator/api/"}'\
-         http://management:8000/management/api/v1/settings/microservices/aggregator
+       curl -X PATCH -H "Content-Type: application/json" -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC"{"name":"s3_aggregator","key": "aggregator_data"},"REQUEST_ID_LENGTH":10,"WEBEX": true,"REQUEST_PREFIX": "AGG"},"url":"http://aggregator:8000/aggregator/api/"}' http://management:8000/management/api/v1/settings/microservices/aggregator
      ```
 
 4. ```Bring up containers```
