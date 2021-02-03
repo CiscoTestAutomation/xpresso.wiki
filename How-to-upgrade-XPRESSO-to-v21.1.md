@@ -17,6 +17,7 @@
        GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 'xpresso_admin'@'localhost'   WITH GRANT OPTION;
        GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 'xpresso_admin'@'192.168.66.%'   WITH GRANT OPTION;
        ```
+   * exit (twice - shell and container) - back to root
 
 3. ```Register new service - (may not be needed if auto registered from initializers/settings.yml)```
    * curl -X POST -H "Content-Type: application/json" \
