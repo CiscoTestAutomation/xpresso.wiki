@@ -1,5 +1,6 @@
 **Steps to upgrade:** 
-1. ```git pull```
+1. ``docker-compose stop results results-beat results-celery && docker-compose rm results results-beat results-celery``
+2. ```git pull```
    * You may have local changes to the following files or more:
         - docker-compose.yml
         - env/database.env
@@ -11,11 +12,11 @@
    * docker-compose exec database bash
    * mysql -u root -p
    * enter your root password
-   * execute the following:
+   * execute the following (replace s3_admin with your user if different):
        ```
        CREATE DATABASE s3_aggregator;
-       GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 'xpresso_admin'@'localhost'   WITH GRANT OPTION;
-       GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 'xpresso_admin'@'192.168.66.%'   WITH GRANT OPTION;
+       GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 's3_admin'@'localhost'   WITH GRANT OPTION;
+       GRANT ALL PRIVILEGES ON `s3_aggregator`.* TO 's3_admin'@'192.168.66.%'   WITH GRANT OPTION;
        ```
    * exit (twice - shell and container) - back to root
 
@@ -26,7 +27,7 @@
      ```
 
    * ``` 
-       curl -X PATCH -H "Content-Type: application/json" -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC"{"name":"s3_aggregator","key": "aggregator_data"},"REQUEST_ID_LENGTH":10,"WEBEX": true,"REQUEST_PREFIX": "AGG"},"url":"http://aggregator:8000/aggregator/api/"}' http://management:8000/management/api/v1/settings/microservices/aggregator
+       curl -X PATCH -H "Content-Type: application/json" -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC":{"name":"s3_aggregator","key": "aggregator_data"},"REQUEST_ID_LENGTH":10,"REQUEST_PREFIX": "AGG"},"url":"http://aggregator:8000/aggregator/api/"}' http://management:8000/management/api/v1/settings/microservices/aggregator
      ```
 
 4. ```Bring up containers```
