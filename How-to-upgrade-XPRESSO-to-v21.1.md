@@ -8,10 +8,10 @@
         - ...
    * make sure to ``git stash``, ``git pull``, then ``git stash apply`` (to pull and then apply your changes) 
 
-2. ```Create database for new Aggregator service - s3_aggregator```
+3. ```Create database for new Aggregator service - s3_aggregator```
    * docker-compose exec database bash
    * mysql -u root -p
-   * enter your root password
+   * enter your root password (same as MYSQL_ROOT_PASSWORD in env/database.env)
    * execute the following (replace s3_admin with your user if different):
        ```
        CREATE DATABASE s3_aggregator;
@@ -20,7 +20,7 @@
        ```
    * exit (twice - shell and container) - back to root
 
-3. ```Register new service```
+4. ```Register new service```
    * `` docker-compose exec requests bash``
    * ``` 
        curl -X POST -H "Content-Type: application/json" -d '{"name": "aggregator", "url": "http://aggregator:8000/aggregator/api/", "description": "A service for aggregating XPRESSO cross group requests."}' http://management:8000/management/api/v1/settings/microservices
@@ -30,7 +30,7 @@
        curl -X PATCH -H "Content-Type: application/json" -d '{"settings":{"DATABASES": { "default": {"NAME": "s3_aggregator"} },"TOPIC":{"name":"s3_aggregator","key": "aggregator_data"},"REQUEST_ID_LENGTH":10,"REQUEST_PREFIX": "AGG"},"url":"http://aggregator:8000/aggregator/api/"}' http://management:8000/management/api/v1/settings/microservices/aggregator
      ```
 
-4. ```Bring up containers```
+5. ```Bring up containers```
    * `docker-compose down`
    * `docker-compose pull`
    * `docker-compose up -d`
